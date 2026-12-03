@@ -19,12 +19,14 @@
     # `flakeModules.devshellSkills`, to wire the root dev shell to the runtime
     # `skills-devshell/` sub-flake. That module bundles numtide/devshell, so
     # this flake needs no `devshell` input of its own.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+      };
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
@@ -44,14 +46,14 @@
         # Bundles numtide/devshell + the whole dev-shell skills convention
         # (motd, install-skills startup, the ci/dev/maintenance command trio,
         # and the reap-skills/update-skills-devshell pair). Configured via the
-        # `agent-skill-flake.devshellSkills` options block below.
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        # `agent-skills-nix.devshellSkills` options block below.
+        inputs.agent-skills-nix.flakeModules.devshellSkills
         inputs.treefmt-nix.flakeModule
       ];
 
       # Passing `motd` replaces the module's generated banner with a short
       # one that points at `menu`.
-      agent-skill-flake.devshellSkills = {
+      agent-skills-nix.devshellSkills = {
         name = "nix-microsoft-skills";
         motd = ''
           {bold}{14}nix-microsoft-skills{reset}
@@ -83,7 +85,7 @@
             }
           ) pins.repos;
 
-          # Build one skill via agent-skill-flake.lib.mkSkillFlake and return
+          # Build one skill via agent-skills-nix.lib.mkSkillFlake and return
           # a { key; drv; } pair where `key` is the lib's own namespaced
           # attribute key (agent-skill-nhooey-microsoft-<name>) so downstream
           # aggregators see a consistent prefix and bare names never leak.
@@ -93,7 +95,7 @@
               repoCfg = pins.repos.${pin.repo};
               repoSrc = repoSrcs.${pin.repo};
               skillSrc = "${repoSrc}/${pin.srcSubdir}";
-              flake = inputs.agent-skill-flake.lib.mkSkillFlake {
+              flake = inputs.agent-skills-nix.lib.mkSkillFlake {
                 inherit (inputs) nixpkgs;
                 skillName = name;
                 src = skillSrc;
