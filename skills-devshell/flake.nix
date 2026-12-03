@@ -6,15 +6,15 @@
     systems.url = "github:nix-systems/default";
 
     # The builder lib; it carries no skill inputs.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # skillspkgs' per-family combinations; this repository takes the
+    # agent-skills-nixpkgs' per-family combinations; this repository takes the
     # skill-collections family's.
-    skillspkgs-combinations = {
-      url = "github:nhooey/skillspkgs?dir=sources/combinations";
+    agent-skills-nixpkgs-combinations = {
+      url = "github:nhooey/agent-skills-nixpkgs?dir=sources/combinations";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -22,15 +22,15 @@
   outputs =
     {
       nixpkgs,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
-    agent-skill-flake.lib.mkDevshellSkillsFlake {
+    agent-skills-nix.lib.mkDevshellSkillsFlake {
       inherit nixpkgs;
       systems = import inputs.systems;
       name = "nix-microsoft-skills-devshell";
       sources = [
-        { source = inputs.skillspkgs-combinations.combinations.skill-collections; }
+        { source = inputs.agent-skills-nixpkgs-combinations.combinations.skill-collections; }
       ];
     };
 }

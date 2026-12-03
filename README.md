@@ -1,14 +1,14 @@
 # nix-microsoft-skills
 
 Ten community [Claude Code agent skills][skills] targeting the Microsoft / .NET stack, packaged as a Nix flake.
-Built on [`nhooey/agent-skill-flake`][agent-skill-flake]; intended for inclusion in [`nhooey/skillspkgs`][skillspkgs].
+Built on [`nhooey/agent-skills-nix`][agent-skills-nix]; intended for inclusion in [`nhooey/agent-skills-nixpkgs`][agent-skills-nixpkgs].
 
 This collection is **consumer-agnostic** — it exposes packages.
 Downstreams decide how to install them.
 
 [skills]: https://www.anthropic.com/engineering/agent-skills
-[agent-skill-flake]: https://github.com/nhooey/agent-skill-flake
-[skillspkgs]: https://github.com/nhooey/skillspkgs
+[agent-skills-nix]: https://github.com/nhooey/agent-skills-nix
+[agent-skills-nixpkgs]: https://github.com/nhooey/agent-skills-nixpkgs
 
 ## The 10 skills
 
@@ -55,7 +55,7 @@ apps.${system}.bump
 
 Each skill derivation contains `share/claude-skills/<name>/SKILL.md` (plus optional `references/` and `scripts/`).
 Install behavior — symlinks into `~/.claude/skills/`, activation hooks, `home-manager` modules — is **not** included here.
-That is `skillspkgs`'s job.
+That is `agent-skills-nixpkgs`'s job.
 
 ## Bumping
 
