@@ -9,3 +9,6 @@
 /.claude/skills/
 
 __pycache__/
+
+/.direnv/
+/.envrc.local
